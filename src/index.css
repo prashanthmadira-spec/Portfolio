@@ -1,0 +1,482 @@
+
+/* =====================================================
+   PREMIUM PORTFOLIO - GLOBAL STYLES
+   File: index.css
+===================================================== */
+
+/* FONT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* =====================================================
+   DESIGN VARIABLES
+===================================================== */
+
+:root {
+  --bg: #080808;
+  --bg-deep: #0d0b0b;
+  --bg-elevated: #151010;
+
+  --surface: rgba(24, 19, 19, 0.82);
+  --surface-hover: rgba(35, 25, 24, 0.96);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-warm: rgba(255, 92, 46, 0.48);
+
+  --text: #faf6f4;
+  --text-secondary: #b5a9a4;
+  --text-muted: #766a65;
+
+  --ember-1: #ff4522;
+  --ember-2: #ff7b1c;
+  --crimson: #e11d48;
+
+  --ember-gradient: linear-gradient(
+    125deg,
+    #e11d48 0%,
+    #ff4522 48%,
+    #ff8a1e 100%
+  );
+
+  --ember-glow: 0 0 38px -8px rgba(255, 69, 34, 0.45);
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --transition-fast: 180ms var(--ease);
+  --transition-normal: 300ms var(--ease);
+  --transition-slow: 500ms var(--ease);
+
+  --container-width: 1140px;
+  --navbar-height: 76px;
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  background-image:
+    radial-gradient(
+      ellipse 65% 48% at 15% -5%,
+      rgba(255, 69, 34, 0.19),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 55% 42% at 88% 22%,
+      rgba(225, 29, 72, 0.13),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 45% at 50% 102%,
+      rgba(255, 123, 28, 0.1),
+      transparent 65%
+    ),
+    linear-gradient(
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 1px,
+      transparent 1px
+    );
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    56px 56px,
+    56px 56px;
+
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at center,
+    transparent 20%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+}
+
+/* =====================================================
+   GLOBAL ELEMENTS
+===================================================== */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--ember-1);
+  color: #ffffff;
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #39231f,
+    #74301f
+  );
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ember-1);
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes emberFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes emberPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 69, 34, 0.55);
+  }
+
+  50% {
+    box-shadow: 0 0 0 9px rgba(255, 69, 34, 0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes loadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes rotateGlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   REUSABLE EFFECTS
+===================================================== */
+
+.gradient-text {
+  background: var(--ember-gradient);
+  background-size: 200% 200%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: emberFlow 6s ease infinite;
+}
+
+.glass {
+  background: rgba(24, 19, 19, 0.75);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glow {
+  box-shadow: var(--ember-glow);
+}
+
+.animate-rise {
+  animation: riseIn 800ms var(--ease) both;
+}
+
+.animate-fade {
+  animation: fadeIn 700ms ease both;
+}
+
+.animate-float {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+/* =====================================================
+   SCROLL REVEAL CSS SUPPORT
+   Activated when .is-visible is added by JavaScript.
+===================================================== */
+
+.reveal,
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+  transition:
+    opacity 750ms var(--ease),
+    transform 750ms var(--ease);
+}
+
+.reveal {
+  transform: translateY(35px);
+}
+
+.reveal-left {
+  transform: translateX(-35px);
+}
+
+.reveal-right {
+  transform: translateX(35px);
+}
+
+.reveal.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* =====================================================
+   IMAGE LOADING
+===================================================== */
+
+.lazy-image {
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    opacity 500ms ease,
+    filter 500ms ease;
+}
+
+.lazy-image.loaded {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.image-placeholder {
+  background: linear-gradient(
+    110deg,
+    #171111 8%,
+    #30201c 18%,
+    #171111 33%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* =====================================================
+   SKELETON LOADING
+===================================================== */
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #1a1413;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 80%
+  );
+
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.loading-line {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.loading-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background: var(--ember-gradient);
+  animation: loadingBar 1.4s ease-in-out infinite;
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--ember-1);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE GLOBAL SETTINGS
+===================================================== */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 110px;
+  }
+
+  body {
+    background-attachment: scroll;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+  }
+}
